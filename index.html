@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard Praktik Baik & Kemampuan Gemini AI</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap');
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #F8FAFC;
+            color: #1E293B;
+        }
+
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 600px;
+            margin: 0 auto;
+            height: 300px;
+            max-height: 350px;
+        }
+
+        .nav-active {
+            border-bottom: 3px solid #3B82F6;
+            color: #1D4ED8;
+            font-weight: 600;
+        }
+
+        .section-content {
+            display: none;
+            animation: fadeIn 0.4s ease-out;
+        }
+        .section-content.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .capability-card:hover {
+            transform: scale(1.02);
+            transition: all 0.2s ease-in-out;
+        }
+    </style>
+    <!-- Chosen Palette: Professional Blue & Modern Slate -->
+    <!-- Application Structure Plan:
+         1. Header: Navigasi antar bagian utama.
+         2. Section 1 (Mindset): Fokus pada efisiensi waktu guru.
+         3. Section 2 (Capabilities): Penambahan baru berdasarkan modul Gemini Academy (Multimodal & Workspace).
+         4. Section 3 (Prompt Lab): Formula K-T-C-F.
+         5. Section 4 (Safety): Keamanan data Belajar.id.
+    -->
+    <!-- Visualization & Content Choices:
+         1. Spektrum Kemampuan -> Radar Chart (Chart.js) -> Menunjukkan kekuatan Gemini di berbagai bidang (Kreativitas, Analisis, dll).
+         2. Multimodalitas -> CSS Grid Cards -> Menjelaskan kemampuan teks, gambar, video, audio.
+         3. Integrasi Workspace -> List Icons -> Menjelaskan koneksi dengan Docs, Sheets, Slides.
+         Confirmation: NO SVG graphics used. NO Mermaid JS used. -->
+</head>
+<body class="min-h-screen flex flex-col">
+
+    <!-- Header -->
+    <header class="bg-white shadow-md sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex justify-between items-center">
+            <div class="flex items-center space-x-3">
+                <span class="text-3xl text-blue-600">🎓</span>
+                <div>
+                    <h1 class="text-xl font-bold text-slate-800">Gemini Academy Lab</h1>
+                    <p class="text-xs text-slate-500 font-medium uppercase tracking-wider">Praktik Baik & Kapabilitas</p>
+                </div>
+            </div>
+            <nav class="hidden md:flex space-x-6">
+                <button onclick="switchTab('mindset')" id="tab-mindset" class="nav-item nav-active px-2 py-2 text-sm">Pola Pikir</button>
+                <button onclick="switchTab('capability')" id="tab-capability" class="nav-item px-2 py-2 text-sm">Kemampuan Gemini</button>
+                <button onclick="switchTab('prompting')" id="tab-prompting" class="nav-item px-2 py-2 text-sm">Lab Prompting</button>
+                <button onclick="switchTab('safety')" id="tab-safety" class="nav-item px-2 py-2 text-sm">Keamanan</button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-grow max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 w-full">
+
+        <!-- SECTION 1: MINDSET & EFFICIENCY -->
+        <div id="mindset" class="section-content active">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-12">
+                <div class="bg-white p-8 rounded-2xl shadow-sm border border-slate-100">
+                    <h2 class="text-2xl font-bold text-slate-800 mb-4">AI sebagai Asisten Cerdas</h2>
+                    <p class="text-slate-600 leading-relaxed mb-6">
+                        Berdasarkan modul <strong>Gemini Academy</strong>, AI dirancang untuk memperluas potensi manusia, bukan menggantikannya. Dalam dunia pendidikan, Gemini membantu memangkas tugas rutin sehingga guru memiliki lebih banyak waktu untuk <em>mentorship</em>.
+                    </p>
+                    <div class="chart-container">
+                        <canvas id="efficiencyChart"></canvas>
+                    </div>
+                </div>
+                <div class="space-y-4">
+                    <div class="p-6 bg-blue-600 text-white rounded-2xl shadow-lg">
+                        <h3 class="text-lg font-bold mb-2">Draft Awal vs Hasil Final</h3>
+                        <p class="text-blue-100 text-sm">Anggap Gemini sebagai rekan kerja yang sangat cepat dalam membuat draf. Guru tetap berperan sebagai "Editor in Chief" yang memvalidasi setiap informasi.</p>
+                    </div>
+                    <div class="p-6 bg-white border border-slate-200 rounded-2xl">
+                        <h4 class="font-bold text-slate-800 mb-2">Mengapa Akun Belajar.id?</h4>
+                        <ul class="text-sm text-slate-600 space-y-2">
+                            <li>• Perlindungan data tingkat enterprise.</li>
+                            <li>• Tidak ada iklan di layanan Workspace.</li>
+                            <li>• Kontrol administrator sekolah yang lebih ketat.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SECTION 2: CAPABILITY (NEW CONTENT) -->
+        <div id="capability" class="section-content">
+            <div class="mb-10 text-center">
+                <h2 class="text-3xl font-bold text-slate-800 mb-2">Kemampuan Utama Gemini</h2>
+                <p class="text-slate-600 max-w-2xl mx-auto">Gemini adalah model <strong>Multimodal</strong> yang dibangun dari nol untuk dapat memahami berbagai jenis input secara alami.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-4 mb-12">
+                <!-- Teks -->
+                <div class="capability-card bg-white p-6 rounded-xl border border-slate-200 shadow-sm text-center">
+                    <div class="text-3xl mb-3">📄</div>
+                    <h4 class="font-bold text-slate-800">Teks</h4>
+                    <p class="text-xs text-slate-500 mt-2">Meringkas jurnal, membuat soal, dan merangkai narasi materi.</p>
+                </div>
+                <!-- Gambar -->
+                <div class="capability-card bg-white p-6 rounded-xl border border-slate-200 shadow-sm text-center">
+                    <div class="text-3xl mb-3">🖼️</div>
+                    <h4 class="font-bold text-slate-800">Gambar</h4>
+                    <p class="text-xs text-slate-500 mt-2">Menganalisis foto papan tulis atau membuat deskripsi visual.</p>
+                </div>
+                <!-- Audio -->
+                <div class="capability-card bg-white p-6 rounded-xl border border-slate-200 shadow-sm text-center">
+                    <div class="text-3xl mb-3">🎙️</div>
+                    <h4 class="font-bold text-slate-800">Audio</h4>
+                    <p class="text-xs text-slate-500 mt-2">Transkripsi rekaman diskusi atau memahami instruksi lisan.</p>
+                </div>
+                <!-- Video/Code -->
+                <div class="capability-card bg-white p-6 rounded-xl border border-slate-200 shadow-sm text-center">
+                    <div class="text-3xl mb-3">🎬</div>
+                    <h4 class="font-bold text-slate-800">Video</h4>
+                    <p class="text-xs text-slate-500 mt-2">Memahami konteks dari video pendek untuk bahan ajar.</p>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                <div class="bg-slate-50 p-8 rounded-2xl">
+                    <h3 class="text-xl font-bold text-slate-800 mb-4">Spektrum Kapabilitas Gemini</h3>
+                    <div class="chart-container">
+                        <canvas id="capabilityRadar"></canvas>
+                    </div>
+                </div>
+                <div class="bg-white p-8 rounded-2xl border border-slate-200">
+                    <h3 class="text-xl font-bold text-slate-800 mb-4">Integrasi Google Workspace</h3>
+                    <p class="text-sm text-slate-600 mb-6">Gemini bekerja secara sinergis dengan alat yang biasa Anda gunakan di sekolah.</p>
+                    <div class="space-y-4">
+                        <div class="flex items-center p-4 bg-blue-50 rounded-lg">
+                            <span class="text-2xl mr-4">📝</span>
+                            <div>
+                                <h5 class="font-bold text-blue-800 text-sm">Gemini di Google Docs</h5>
+                                <p class="text-xs text-blue-600">Membantu memperluas draf RPP atau mengubah nada teks.</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center p-4 bg-green-50 rounded-lg">
+                            <span class="text-2xl mr-4">📊</span>
+                            <div>
+                                <h5 class="font-bold text-green-800 text-sm">Gemini di Sheets</h5>
+                                <p class="text-xs text-green-600">Mengatur data nilai atau membuat kategori tabel otomatis.</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center p-4 bg-orange-50 rounded-lg">
+                            <span class="text-2xl mr-4">📽️</span>
+                            <div>
+                                <h5 class="font-bold text-orange-800 text-sm">Gemini di Slides</h5>
+                                <p class="text-xs text-orange-600">Menyusun kerangka presentasi berdasarkan draf teks.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SECTION 3: PROMPTING LAB -->
+        <div id="prompting" class="section-content">
+            <div class="max-w-4xl mx-auto bg-white p-8 rounded-3xl shadow-xl border border-slate-100">
+                <h2 class="text-2xl font-bold text-slate-800 mb-6">Lab Formula K-T-C-F</h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-400 uppercase mb-2">Pilih Konteks</label>
+                        <select id="sel-context" onchange="updatePrompt()" class="w-full p-3 rounded-lg bg-slate-50 border-none text-sm">
+                            <option value="Guru Matematika SMP">Guru Matematika SMP</option>
+                            <option value="Guru IPA SD">Guru IPA SD</option>
+                            <option value="Guru Sejarah SMA">Guru Sejarah SMA</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-400 uppercase mb-2">Pilih Tugas</label>
+                        <select id="sel-task" onchange="updatePrompt()" class="w-full p-3 rounded-lg bg-slate-50 border-none text-sm">
+                            <option value="membuat Alur Tujuan Pembelajaran">Buat ATP</option>
+                            <option value="merancang rubrik penilaian diskusi">Buat Rubrik</option>
+                            <option value="membuat 5 soal pilihan ganda HOTS">Buat Soal HOTS</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="p-6 bg-slate-900 rounded-2xl relative">
+                    <p id="prompt-display" class="text-blue-300 font-mono text-sm leading-relaxed italic">
+                        "Saya adalah Guru Matematika SMP, tolong membuat Alur Tujuan Pembelajaran dengan kriteria interaktif dalam format tabel."
+                    </p>
+                    <button onclick="copyPrompt()" class="absolute bottom-4 right-4 bg-white/10 hover:bg-white/20 text-white text-xs px-3 py-1 rounded-md transition">
+                        Salin
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- SECTION 4: SAFETY -->
+        <div id="safety" class="section-content">
+            <div class="max-w-3xl mx-auto bg-red-50 p-8 rounded-3xl border border-red-100">
+                <h2 class="text-2xl font-bold text-red-800 mb-4">Etika & Privasi Data</h2>
+                <div class="space-y-4">
+                    <div class="flex items-start">
+                        <span class="text-xl mr-3">🔒</span>
+                        <p class="text-red-700 text-sm"><strong>Penting:</strong> Jangan pernah memasukkan data pribadi siswa (NIK, Nama Lengkap, Alamat) ke dalam perintah AI.</p>
+                    </div>
+                    <div class="flex items-start">
+                        <span class="text-xl mr-3">🔍</span>
+                        <p class="text-red-700 text-sm"><strong>Verifikasi:</strong> Gunakan fitur "Double Check" (jika tersedia) atau bandingkan dengan sumber terpercaya untuk menghindari halusinasi AI.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <footer class="bg-white border-t py-8 text-center">
+        <p class="text-slate-400 text-xs">Materi berdasarkan Modul Gemini Academy 2025 • Google for Education</p>
+    </footer>
+
+    <script>
+        // Tab Logic
+        function switchTab(tabId) {
+            document.querySelectorAll('.nav-item').forEach(el => el.classList.remove('nav-active'));
+            document.getElementById(`tab-${tabId}`).classList.add('nav-active');
+
+            document.querySelectorAll('.section-content').forEach(el => el.classList.remove('active'));
+            document.getElementById(tabId).classList.add('active');
+        }
+
+        // Prompt Logic
+        function updatePrompt() {
+            const ctx = document.getElementById('sel-context').value;
+            const tsk = document.getElementById('sel-task').value;
+            const display = document.getElementById('prompt-display');
+            display.innerText = `"Saya adalah ${ctx}, tolong ${tsk} dengan kriteria pembelajaran bermakna dalam format tabel yang rapi."`;
+        }
+
+        function copyPrompt() {
+            const text = document.getElementById('prompt-display').innerText;
+            navigator.clipboard.writeText(text).then(() => {
+                alert("Prompt disalin ke clipboard!");
+            });
+        }
+
+        // Charts
+        document.addEventListener('DOMContentLoaded', () => {
+            // Efficiency Chart
+            const ctxEff = document.getElementById('efficiencyChart').getContext('2d');
+            new Chart(ctxEff, {
+                type: 'bar',
+                data: {
+                    labels: ['Perencanaan', 'Pembuatan Soal', 'Koreksi Draf'],
+                    datasets: [
+                        { label: 'Manual (Jam)', data: [4, 2, 3], backgroundColor: '#CBD5E1' },
+                        { label: 'Dengan Gemini (Jam)', data: [0.5, 0.2, 0.5], backgroundColor: '#2563EB' }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: { legend: { position: 'bottom' } },
+                    scales: { y: { beginAtZero: true } }
+                }
+            });
+
+            // Capability Radar
+            const ctxRad = document.getElementById('capabilityRadar').getContext('2d');
+            new Chart(ctxRad, {
+                type: 'radar',
+                data: {
+                    labels: ['Kreativitas', 'Analisis Data', 'Ringkasan Teks', 'Pemrograman', 'Pemahaman Gambar'],
+                    datasets: [{
+                        label: 'Skor Kemampuan',
+                        data: [90, 85, 95, 80, 88],
+                        backgroundColor: 'rgba(37, 99, 235, 0.2)',
+                        borderColor: '#2563EB',
+                        pointBackgroundColor: '#2563EB'
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: { r: { angleLines: { display: false }, suggestedMin: 0, suggestedMax: 100 } }
+                }
+            });
+        });
+    </script>
+</body>
+</html>
